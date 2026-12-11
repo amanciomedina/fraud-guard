@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local data and secrets
+*.db
+*.sqlite3
+.env
+
+# Tools and binaries (e.g. the Stripe CLI)
+*.exe

@@ -12,7 +12,7 @@ STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET")
 if STRIPE_API_KEY:
     stripe.api_key = STRIPE_API_KEY
 else:
-    print("⚠️  STRIPE_API_KEY not set (ok for now if only testing /health).")
+    print("[WARN] STRIPE_API_KEY not set (ok for now if only testing /health).")
 
 app = Flask(__name__)
 DB = "transactions.db"
@@ -93,7 +93,7 @@ def webhook():
     try:
         event = stripe.Webhook.construct_event(payload, sig_header, STRIPE_WEBHOOK_SECRET)
     except Exception as e:
-        print("❌ Webhook verification failed:", e)
+        print("[ERROR] Webhook verification failed:", e)
         return abort(400)
 
     event_type = event["type"]
